@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Финансовый второй пилот — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="devicebar">
+  <span class="devicebar-label">Показать как</span>
+  <div class="switch" role="group" aria-label="Выбор устройства">
+    <button class="dev is-active" data-device="desktop">Ноутбук</button>
+    <button class="dev" data-device="phone">Телефон</button>
+  </div>
+</div>
+
+<div id="app">
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <img class="mark" src="assets/mascot.png" alt="" width="30" height="30">
+      <span>Второй пилот <em>для малого бизнеса</em></span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" role="tab" data-view="runway">Кассовый разрыв</button>
+      <button class="tab" role="tab" data-view="support">Господдержка</button>
+      <button class="tab" role="tab" data-view="chat">Ассистент</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= Кассовый разрыв ================= -->
+  <section id="view-runway" class="view">
+
+    <div class="lede">
+      <p class="eyebrow" id="runway-eyebrow">Расчёт…</p>
+      <h1 id="runway-headline">Считаем ваш запас хода</h1>
+      <p class="sub" id="runway-sub"></p>
+    </div>
+
+    <div class="runway card">
+      <div class="runway-head">
+        <h2>Запас хода на 21 день</h2>
+        <div class="legend">
+          <span><i class="sw sw-ok"></i>остаток на счёте</span>
+          <span><i class="sw sw-bad"></i>минус</span>
+          <span><i class="sw sw-pay"></i>регулярный платёж</span>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="strip-axis"><span id="axis-from"></span><span id="axis-to"></span></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card stat"><p class="k">Остаток сейчас</p><p class="v" id="s-balance">—</p></div>
+      <div class="card stat"><p class="k">Приход в среднем за день</p><p class="v" id="s-income">—</p></div>
+      <div class="card stat"><p class="k">Обязательные платежи в горизонте</p><p class="v" id="s-fixed">—</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="alert-card">
+        <h3>Что увидит клиент</h3>
+        <button class="ghost tiny ai-only" id="rewrite-alert">Переписать ассистентом</button>
+        <div id="alert-body"></div>
+      </div>
+
+      <div class="card">
+        <h3>Ближайшие регулярные платежи</h3>
+        <ul class="plain" id="patterns"></ul>
+        <p class="foot">Найдены автоматически: три и более списания одному контрагенту со стабильным интервалом и суммой.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Проверить свои цифры</h3>
+      <p class="foot">Меняйте параметры — прогноз и вероятность пересчитываются сразу.</p>
+      <div class="controls">
+        <label>Остаток на счёте, ₽
+          <input type="range" id="in-balance" min="-50000" max="300000" step="1000">
+          <output id="out-balance"></output>
+        </label>
+        <label>Приход в день, ₽
+          <input type="range" id="in-income" min="0" max="20000" step="100">
+          <output id="out-income"></output>
+        </label>
+        <label>Дополнительный платёж через 7 дней, ₽
+          <input type="range" id="in-extra" min="0" max="200000" step="5000">
+          <output id="out-extra"></output>
+        </label>
+        <div class="presets">
+          <button class="ghost" id="reset">Данные счёта</button>
+          <button class="ghost" data-preset="slump">Сезонный спад выручки</button>
+          <button class="ghost" data-preset="tax">Квартальный налог</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card model">
+      <h3>Модель</h3>
+      <p class="foot">Логистическая регрессия на 800 наблюдениях, обучена в <code>pipeline/build_data.py</code>,
+        коэффициенты выгружены в <code>model.json</code> и применяются в браузере.</p>
+      <div class="metrics" id="metrics"></div>
+      <ul class="bars" id="importance"></ul>
+    </div>
+  </section>
+
+  <!-- ================= Господдержка ================= -->
+  <section id="view-support" class="view is-hidden">
+
+    <div class="lede">
+      <p class="eyebrow" id="support-eyebrow">—</p>
+      <h1>Меры поддержки, которые вам подходят</h1>
+      <p class="sub">Реестр из 20 федеральных и региональных мер. Проверка идёт по возрасту, статусу приёма,
+        форме бизнеса и требованиям к софинансированию.</p>
+    </div>
+
+    <div class="card">
+      <h3>Профиль предпринимателя</h3>
+      <div class="profile">
+        <label>Возраст<input type="number" id="p-age" min="14" max="80"></label>
+        <label>Форма
+          <select id="p-entity">
+            <option>ИП</option><option>ООО</option><option>самозанятый</option><option>физлицо</option>
+          </select>
+        </label>
+        <label>Отрасль
+          <select id="p-industry">
+            <option>HoReCa</option><option>IT</option><option>Retail</option>
+            <option>Услуги</option><option>Производство</option><option>Сельское хозяйство</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="p-student"> Учусь в вузе или колледже</label>
+        <label class="check"><input type="checkbox" id="p-cofin"> Готов вложить свои деньги (софинансирование)</label>
+        <label class="check"><input type="checkbox" id="p-closed"> Показывать закрытые и неподтверждённые</label>
+      </div>
+    </div>
+
+    <div class="tally" id="tally"></div>
+    <ul class="programs" id="programs"></ul>
+  </section>
+
+  <!-- ================= Ассистент ================= -->
+  <section id="view-chat" class="view is-hidden">
+    <div class="lede">
+      <p class="eyebrow">Разговор по вашим цифрам</p>
+      <h1>Спросите про прогноз или меры поддержки</h1>
+      <p class="sub" id="ai-state"></p>
+    </div>
+
+    <div class="card chat ai-only">
+      <div class="chat-log" id="chat-log">
+        <div class="greeting"><img src="assets/mascot.png" alt="" width="72" height="72"></div>
+        <div class="msg bot">Здравствуйте. Я вижу ваш прогноз по счёту и список мер поддержки,
+          которые вам подходят. Спрашивайте — отвечу по вашим цифрам.</div>
+      </div>
+      <div class="chat-suggestions" id="chat-suggestions"></div>
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" placeholder="Например: чем закрыть разрыв 22 июля?" autocomplete="off">
+        <button class="send" id="chat-send" type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot-note">
+  <p>MVP. Данные — снимок реестра на 19.07.2026 и обезличенные операции демо-счёта.
+    Решение банка не заменяет: перед подачей проверьте статус меры у организатора.</p>
+</footer>
+</div>
+
+<script src="assistant.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "type": "logistic_regression",
+ "features": [
+  "avg_daily_income_30d",
+  "avg_daily_income_10d",
+  "income_volatility",
+  "income_trend",
+  "current_balance",
+  "upcoming_fixed_expenses_30d",
+  "n_recurring_patterns",
+  "avg_pattern_confidence",
+  "business_age_months",
+  "account_age_days",
+  "industry=HoReCa",
+  "industry=IT",
+  "industry=Retail",
+  "industry=Services"
+ ],
+ "industries": [
+  "Beauty",
+  "HoReCa",
+  "IT",
+  "Retail",
+  "Services"
+ ],
+ "base_industry": "Beauty",
+ "mean": {
+  "avg_daily_income_30d": 5612.780125,
+  "avg_daily_income_10d": 4503.616797,
+  "income_volatility": 0.448456,
+  "income_trend": 0.80005,
+  "current_balance": 10513.115734,
+  "upcoming_fixed_expenses_30d": 60875.162375,
+  "n_recurring_patterns": 1.932812,
+  "avg_pattern_confidence": 0.518689,
+  "business_age_months": 18.2375,
+  "account_age_days": 561.809375,
+  "industry=HoReCa": 0.178125,
+  "industry=IT": 0.201562,
+  "industry=Retail": 0.209375,
+  "industry=Services": 0.2
+ },
+ "std": {
+  "avg_daily_income_30d": 2462.43514,
+  "avg_daily_income_10d": 2721.480637,
+  "income_volatility": 0.204981,
+  "income_trend": 0.293813,
+  "current_balance": 8564.158827,
+  "upcoming_fixed_expenses_30d": 48190.09155,
+  "n_recurring_patterns": 1.415381,
+  "avg_pattern_confidence": 0.313857,
+  "business_age_months": 9.902174,
+  "account_age_days": 296.654298,
+  "industry=HoReCa": 0.382917,
+  "industry=IT": 0.401481,
+  "industry=Retail": 0.407181,
+  "industry=Services": 0.400313
+ },
+ "weights": {
+  "avg_daily_income_30d": -1.299678,
+  "avg_daily_income_10d": -1.587961,
+  "income_volatility": 0.166916,
+  "income_trend": -0.962496,
+  "current_balance": -1.609934,
+  "upcoming_fixed_expenses_30d": 2.535413,
+  "n_recurring_patterns": 0.235313,
+  "avg_pattern_confidence": -0.02913,
+  "business_age_months": 0.078853,
+  "account_age_days": -0.04884,
+  "industry=HoReCa": 0.078755,
+  "industry=IT": 0.333218,
+  "industry=Retail": 0.204381,
+  "industry=Services": -0.259318
+ },
+ "intercept": -3.844265371948742,
+ "metrics": {
+  "roc_auc": 0.891,
+  "accuracy": 0.9,
+  "train_rows": 640,
+  "test_rows": 160,
+  "positive_rate": 0.216
+ },
+ "importance": [
+  {
+   "feature": "upcoming_fixed_expenses_30d",
+   "weight": 2.535
+  },
+  {
+   "feature": "current_balance",
+   "weight": 1.61
+  },
+  {
+   "feature": "avg_daily_income_10d",
+   "weight": 1.588
+  },
+  {
+   "feature": "avg_daily_income_30d",
+   "weight": 1.3
+  },
+  {
+   "feature": "income_trend",
+   "weight": 0.962
+  },
+  {
+   "feature": "industry=IT",
+   "weight": 0.333
+  },
+  {
+   "feature": "industry=Services",
+   "weight": 0.259
+  },
+  {
+   "feature": "n_recurring_patterns",
+   "weight": 0.235
+  }
+ ]
+}
